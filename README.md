@@ -8,7 +8,7 @@
 
 Meine persönliche Portfolio-Website. Sie stellt mich, meinen Werdegang und ausgewählte Projekte aus dem Studium Media Engineering an der FH Graubünden und aus meiner Arbeit vor. Die Inhalte sind nach vier Kompetenzbereichen aufgebaut: Marketing & Advertising, Communications Management, Content & Visual Storytelling und Project Management. Zu den wichtigsten Projekten gibt es eigene Projektseiten, zum Beispiel reicht, Repower oder die MMP Movie Night.
 
-Gestaltung: viel Weissraum, grosse Typografie und ruhige Animationen. Jede Projektseite darf eine eigene Akzentfarbe haben, zum Beispiel Rot für Repower oder Lime-Grün für reicht.
+Gestaltung: viel Weissraum, grosse Typografie und ruhige Animationen. Jede Projektseite darf eine eigene Akzentfarbe haben, zum Beispiel Rot für Repower oder Lime-Grün für reicht. Wichtig ist mir auch das die Animationen eher ruhig sind und nicht überfüllt oder überdreht.
 
 ## Entstehung und Vorgehen
 
