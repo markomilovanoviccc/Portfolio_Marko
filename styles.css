@@ -187,7 +187,8 @@ h1,
 h2,
 h3 {
   overflow-wrap: break-word;
-  hyphens: none;
+  /* Nur feste Trennstellen (&shy;) im HTML, keine automatische Trennung */
+  hyphens: manual;
 }
 
 img {
@@ -729,6 +730,14 @@ main > section h2 {
   line-height: 1.7;
 }
 
+/* Text direkt unter einer Überschrift, ausserhalb von .section-head */
+main > section h2 + p:not([class]) {
+  max-width: 760px;
+  margin-top: 24px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+
 .section-head--center {
   margin-inline: auto;
   text-align: center;
@@ -870,6 +879,10 @@ blockquote.statement {
 }
 
 .card-label + h3 {
+  margin-top: 12px;
+}
+
+.card p + p:not(.card-label) {
   margin-top: 12px;
 }
 
@@ -2495,12 +2508,6 @@ html:not(.no-intro) .hero--home h1 {
     --fs-h2: clamp(1.7rem, 9vw, 3.6rem);
     --fs-h3: clamp(1.4rem, 7vw, 1.9rem);
     --fs-card: clamp(1.3rem, 6.6vw, 1.7rem);
-  }
-
-  /* Nur hier gelten die wenigen festen Trennstellen (&shy;) im HTML. */
-  h2,
-  h3 {
-    hyphens: manual;
   }
 
   .hero--home h1 {
