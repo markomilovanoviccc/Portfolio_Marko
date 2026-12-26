@@ -8,7 +8,7 @@ const TITLE_INTERVAL = 3200;
 const REVEAL_GROUPS = [
   [".card, .timeline-item, .document-preview, .teaser-visual", "up"],
   [".step", "line"],
-  [".portrait, .video-frame, .award, .brochure-preview", "media"],
+  [".portrait, .video-frame, .award, .brochure-preview, .photo", "media"],
   [".tag", "pill"],
   [
     `main > section h2, .section-label, .section-text, .section-head p,
