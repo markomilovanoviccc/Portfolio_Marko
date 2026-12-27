@@ -1622,7 +1622,7 @@ a:hover > .arrow--down {
 .reels {
   --reel-h: clamp(420px, 38vw, 600px);
   --reel-open: calc(var(--reel-h) * 9 / 16);
-  --reel-closed: calc(var(--reel-open) * 0.62);
+  --reel-closed: calc(var(--reel-open) * 0.42);
   display: flex;
   gap: 20px;
   align-items: center;
@@ -1637,8 +1637,8 @@ a:hover > .arrow--down {
 .reel-group {
   display: flex;
   flex: 0 0 auto;
-  gap: 14px;
-  width: calc(var(--reel-open) + var(--reel-closed) + 14px);
+  gap: 12px;
+  width: calc(var(--reel-open) + 2 * var(--reel-closed) + 2 * 12px);
 }
 
 .reel {
@@ -1730,6 +1730,18 @@ a:hover > .arrow--down {
 
 .reel.is-open .reel-sound {
   opacity: 1;
+}
+
+/* Titel nur im offenen Reel, damit nichts abgeschnitten wird */
+.reel figcaption {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.reel.is-open figcaption,
+.reel-group:not(:hover):not(.has-open) .reel:first-child figcaption {
+  opacity: 1;
+  transition-delay: 0.25s;
 }
 
 .reel:focus-visible {
@@ -2680,17 +2692,32 @@ html:not(.no-intro) .hero--home h1 {
     min-height: 0;
   }
 
+  /* Auf dem Handy: Reels nebeneinander zum Wischen */
   .reel-group {
-    width: 100%;
+    width: auto;
+    margin-inline: calc(-1 * var(--inline-space));
+    padding-inline: var(--inline-space);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .reel-group::-webkit-scrollbar {
+    display: none;
   }
 
   .reel,
   .reel.is-open,
   .reel-group:not(:hover):not(.has-open) .reel:first-child {
-    flex: 1 1 0;
+    flex: 0 0 min(62vw, 300px);
     width: auto;
     height: auto;
     aspect-ratio: 9 / 16;
+    scroll-snap-align: start;
+  }
+
+  .reel figcaption {
+    opacity: 1;
   }
 
   .card--feature {
