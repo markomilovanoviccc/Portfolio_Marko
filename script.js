@@ -338,6 +338,87 @@ function setupHeroDepth() {
 }
 
 /* ==================================================
+   REELS (FSWI)
+   Beim Darüberfahren geht die Karte auf und das Video
+   spielt stumm ab. Auf dem Handy öffnet ein Tippen.
+================================================== */
+
+function setupReels() {
+  const reels = [...document.querySelectorAll(".reel")];
+
+  if (!reels.length) {
+    return;
+  }
+
+  const canHover = window.matchMedia("(hover: hover)").matches;
+
+  function open(reel) {
+    const video = reel.querySelector("video");
+
+    reels.forEach((other) => {
+      if (other !== reel) {
+        close(other);
+      }
+    });
+
+    if (!video.src) {
+      video.src = video.dataset.src;
+    }
+
+    reel.classList.add("is-open");
+    reel.parentElement.classList.add("has-open");
+    video.play().catch(() => {});
+  }
+
+  function close(reel) {
+    const video = reel.querySelector("video");
+    const sound = reel.querySelector(".reel-sound");
+
+    reel.classList.remove("is-open");
+    reel.parentElement.classList.toggle("has-open", Boolean(reel.parentElement.querySelector(".reel.is-open")));
+    video.pause();
+    video.muted = true;
+    sound.textContent = "Ton an";
+    sound.setAttribute("aria-pressed", "false");
+  }
+
+  reels.forEach((reel) => {
+    const video = reel.querySelector("video");
+    const sound = reel.querySelector(".reel-sound");
+
+    if (canHover) {
+      reel.addEventListener("mouseenter", () => open(reel));
+      reel.addEventListener("mouseleave", () => close(reel));
+    }
+
+    reel.addEventListener("click", (event) => {
+      if (event.target === sound) {
+        return;
+      }
+
+      if (reel.classList.contains("is-open") && !canHover) {
+        close(reel);
+      } else {
+        open(reel);
+      }
+    });
+
+    reel.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        reel.classList.contains("is-open") ? close(reel) : open(reel);
+      }
+    });
+
+    sound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      sound.textContent = video.muted ? "Ton an" : "Ton aus";
+      sound.setAttribute("aria-pressed", String(!video.muted));
+    });
+  });
+}
+
+/* ==================================================
    BROSCHÜRE MIT 3D-BLÄTTEREFFEKT
 ================================================== */
 
@@ -532,6 +613,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupHeader();
   setupTimeline();
   setupCountUp();
+  setupReels();
   setupBrochure();
 
   if (hasMouse && !reducedMotion) {
