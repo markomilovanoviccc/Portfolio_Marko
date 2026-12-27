@@ -714,15 +714,68 @@ main > .hero {
   justify-content: center;
 }
 
+/* Statt des Rings: ein grosses MM, dem ein blauer Streifen entlangfährt */
 .hero--contact::after {
-  right: -120px;
-  top: 80px;
-  bottom: auto;
-  width: 430px;
-  height: 430px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: none;
-  filter: none;
+  display: none;
+}
+
+.contact-mm {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2) 20%, #000 60%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2) 20%, #000 60%);
+}
+
+.contact-mm svg {
+  position: absolute;
+  top: 50%;
+  right: -10%;
+  height: 78%;
+  overflow: visible;
+  transform: translateY(-50%);
+}
+
+.contact-mm path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.mm-base {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 4;
+}
+
+.mm-run {
+  stroke: var(--blue-bright);
+  stroke-width: 5;
+  stroke-dasharray: 90 910;
+  animation: mm-run 7s linear infinite;
+}
+
+.mm-run--2 {
+  animation-delay: -3.5s;
+}
+
+@keyframes mm-run {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes mm-run-small {
+  to {
+    stroke-dashoffset: -500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-run {
+    display: none;
+  }
 }
 
 .hero--trikot,
@@ -1391,7 +1444,7 @@ blockquote.statement {
   display: inline-flex;
   align-items: center;
   gap: 22px;
-  border-radius: 999px;
+  border-radius: 12px;
   color: var(--button-text);
   background: var(--button-bg);
   font-size: 0.92rem;
@@ -1716,7 +1769,7 @@ a:hover > .arrow--down {
   z-index: 2;
   padding: 7px 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 12px;
   background: rgba(0, 0, 0, 0.45);
   color: #fff;
   font: inherit;
@@ -2071,7 +2124,7 @@ a.photo:hover img {
   align-self: flex-end;
   padding: 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
+  border-radius: 12px;
   font-weight: 650;
 }
 
@@ -2656,6 +2709,7 @@ html:not(.no-intro) .hero--home h1 {
     justify-self: start;
   }
 
+
   main > .hello {
     display: block;
     min-height: 0;
@@ -2771,6 +2825,23 @@ html:not(.no-intro) .hero--home h1 {
 
   .contact-links {
     justify-content: flex-start;
+  }
+
+  /* Auf dem Handy liegt das MM gross im Hintergrund, rechts angeschnitten */
+  .contact-mm svg {
+    right: -40%;
+    height: 58%;
+  }
+
+  .mm-run {
+    stroke-dasharray: 70 430;
+    animation-name: mm-run-small;
+    animation-duration: 5s;
+  }
+
+  .contact-mm {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45), #000 70%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.45), #000 70%);
   }
 }
 
