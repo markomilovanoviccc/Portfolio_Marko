@@ -1502,6 +1502,31 @@ a:hover > .arrow--down {
   box-shadow: 0 30px 75px rgba(0, 0, 0, 0.22);
 }
 
+.video-frame--portrait {
+  width: min(100%, 380px);
+  aspect-ratio: auto;
+  justify-self: end;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.video-frame--portrait video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  display: block;
+  border-radius: var(--radius-media);
+  background: #000000;
+  object-fit: cover;
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.4);
+}
+
+.video-frame figcaption {
+  margin-top: 14px;
+  color: var(--text-on-dark-muted);
+  font-size: 0.85rem;
+}
+
 .video-frame iframe {
   position: absolute;
   inset: 0;
@@ -2412,7 +2437,8 @@ html:not(.no-intro) .hero--home h1 {
     max-width: 520px;
   }
 
-  .award {
+  .award,
+  .video-frame--portrait {
     justify-self: start;
   }
 
